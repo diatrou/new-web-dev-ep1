@@ -283,13 +283,6 @@
       <!-- Το περιεχόμενο της εκάστοτε ενότητας αποδίδεται εδώ -->
     </div>
 	
-	<!-- Το κρυφό αναδυόμενο παράθυρο -->
-    <dialog id="md-modal">
-      <div class="modal-header">
-        <button id="close-modal" class="close-btn" title="Κλείσιμο">✕</button>
-      </div>
-      <div id="modal-content"></div>
-    </dialog>
 
     <!-- Bottom Prev / Next Navigation -->
     <div class="mt-10 pt-6 border-t border-slate-200 flex items-center justify-between gap-4">
@@ -1840,34 +1833,41 @@
       updateProgressUI();
     });
   </script>
-  
-  <!-- Η λογική που συνδέει τα links με το παράθυρο -->
+
+  <!-- Το αναδυόμενο παράθυρο -->
+  <dialog id="md-modal">
+    <div class="modal-header">
+      <button id="close-modal" class="close-btn" title="Κλείσιμο">✕</button>
+    </div>
+    <div id="modal-content"></div>
+  </dialog>
+
   <script>
     const modal = document.getElementById('md-modal');
     const modalContent = document.getElementById('modal-content');
     const closeBtn = document.getElementById('close-modal');
 
-    // Όταν πατηθεί οποιοσδήποτε σύνδεσμος με κλάση .md-link
-    document.querySelectorAll('a.md-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault(); // Εμποδίζει τον browser να φύγει από τη σελίδα
-        
-        const fileUrl = link.getAttribute('href'); // Παίρνει το όνομα του αρχείου
-        
-        // Καθαρίζει το προηγούμενο περιεχόμενο και φορτώνει το νέο .md
-        modalContent.innerHTML = `<zero-md src="${fileUrl}"></zero-md>`;
-        
-        modal.showModal(); // Ανοίγει το παράθυρο
-      });
+    // Ακούει τα κλικ σε ΟΛΗ τη σελίδα (πιάνει και δυναμικά links)
+    document.addEventListener('click', (e) => {
+      // Ελέγχει αν πατήθηκε link που έχει κλάση .md-link Ή οδηγεί σε αρχείο .md
+      const link = e.target.closest('a.md-link, a[href$=".md"]');
+      
+      if (!link) return; // Αν δεν είναι τέτοιο link, δεν κάνει τίποτα
+
+      e.preventDefault(); // Σταματάει το άνοιγμα του απλού κειμένου στον browser
+      
+      const fileUrl = link.getAttribute('href');
+      modalContent.innerHTML = `<zero-md src="${fileUrl}"></zero-md>`;
+      modal.showModal();
     });
 
-    // Κλείσιμο με το κουμπί Χ
     closeBtn.addEventListener('click', () => modal.close());
 
-    // Κλείσιμο αν ο χρήστης πατήσει έξω από το λευκό πλαίσιο
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.close();
     });
   </script>
+
+  
 </body>
 </html>
