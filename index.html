@@ -1986,6 +1986,7 @@
             await navigator.clipboard.writeText(code);
             
             btn.textContent = 'Αντιγράφηκε ✓';
+			btn.style.pointerEvents = 'none'; // Disables temporarily :hover
 			// Enforces green color with !important
 			btn.style.setProperty('background', '#10b981', 'important');
             btn.style.setProperty('border-color', '#10b981', 'important');
@@ -1994,6 +1995,7 @@
             setTimeout(() => {
               btn.textContent = 'Αντιγραφή';
 			  // Restores original colors of CSS
+			  btn.style.pointerEvents = '';
               btn.style.removeProperty('background');
               btn.style.removeProperty('border-color');
               btn.style.removeProperty('color');
