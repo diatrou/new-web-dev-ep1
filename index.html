@@ -1986,17 +1986,17 @@
             await navigator.clipboard.writeText(code);
             
             btn.textContent = 'Αντιγράφηκε ✓';
-			// Immidiate changes color to green (Emerald-500)
-			btn.style.backgroundColor = '#10b981';
-            btn.style.borderColor = '#10b981';
-            btn.style.color = '#ffffff';
+			// Enforces green color with !important
+			btn.style.setProperty('background', '#10b981', 'important');
+            btn.style.setProperty('border-color', '#10b981', 'important');
+            btn.style.setProperty('color', '#ffffff', 'important');
             
             setTimeout(() => {
               btn.textContent = 'Αντιγραφή';
 			  // Restores original colors of CSS
-              btn.style.backgroundColor = '';
-              btn.style.borderColor = '';
-              btn.style.color = '';
+              btn.style.removeProperty('background');
+              btn.style.removeProperty('border-color');
+              btn.style.removeProperty('color');
             }, 2000);
           });
 
