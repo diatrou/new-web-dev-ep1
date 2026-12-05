@@ -1928,7 +1928,7 @@
                 background-color: #1e1e1e !important;
                 color: #e2e8f0 !important;
                 border-radius: 12px !important;
-                padding: 16px !important;
+                padding: 36px 16px 16px 16px !important; /* Extra space above the button */
                 border: 1px solid #3e3e42 !important;
               }
               .markdown-body pre code {
@@ -1945,10 +1945,63 @@
                 padding: 12px 16px !important;
                 border-radius: 0 8px 8px 0 !important;
               }
+
+			  /* Style for the copy button */
+			  .copy-code-btn {
+			  	position: absolute;
+				top: 8px;
+				right: 10px;
+				background: #2d2d2d;
+				color: #cbd5e1;
+				border: 1px solid #3e3e42;
+				border-radius: 6px;
+				padding: 4px 10px;
+				font-family: 'Inter', system-ui, sans-serif;
+				font-size: 12px;
+				font-weight: 500;
+				cursor: pointer;
+				transition: all 0.2s ease;
+			}
+			.copy-code-btn:hover {
+				background: #4f46e5; /* Indigo-600 */
+				color: #ffffff;
+				border-color: #4f46e5;
+			}
+			.copy-code-btn.copied {
+				background: #10b981; /* Emerald-500 */
+				color: #ffffff;
+				border-color: #10b981;
+			}			  
             </style>
           </template>
         </zero-md>
       `;
+
+	  // When zero-md completes transition adds the copy buttons.
+	  // Οταν το zero-md ολοκληρώσει τη μετατροπή, προσθέτει τα κουμπιά αντιγραφής.
+      const zeroMd = modalContent.querySelector('zero-md');
+      zeroMd.addEventListener('zero-md-rendered', () => {
+        zeroMd.shadowRoot.querySelectorAll('pre').forEach(pre => {
+          const btn = document.createElement('button');
+          btn.className = 'copy-code-btn';
+          btn.textContent = 'Αντιγραφή';
+
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code')?.innerText || pre.innerText;
+            await navigator.clipboard.writeText(code);
+            
+            btn.textContent = 'Αντιγράφηκε ✓';
+            btn.classList.add('copied');
+            
+            setTimeout(() => {
+              btn.textContent = 'Αντιγραφή';
+              btn.classList.remove('copied');
+            }, 2000);
+          });
+
+          pre.appendChild(btn);
+        });
+      });
 
 	  modalContent.scrollTop = 0;
       modal.showModal();
