@@ -1992,11 +1992,17 @@
             await navigator.clipboard.writeText(code);
             
             btn.textContent = 'Αντιγράφηκε ✓';
-            btn.classList.add('copied');
+			// Immidiate changes color to green (Emerald-500)
+			btn.style.backgroundColor = '#10b981';
+            btn.style.borderColor = '#10b981';
+            btn.style.color = '#ffffff';
             
             setTimeout(() => {
               btn.textContent = 'Αντιγραφή';
-              btn.classList.remove('copied');
+			  // Restores original colors of CSS
+              btn.style.backgroundColor = '';
+              btn.style.borderColor = '';
+              btn.style.color = '';
             }, 2000);
           });
 
