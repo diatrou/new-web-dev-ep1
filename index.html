@@ -1994,6 +1994,30 @@
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.close();
     });
+
+    // Ομοιομορφία: Κάνει πράσινο και το κουμπί "Αντιγραφή" της βασικής σελίδας (settings.json)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || btn.id === 'close-modal') return;
+
+      // Ελέγχει αν είναι το κουμπί αντιγραφής της σελίδας
+      if (btn.textContent.trim() === 'Αντιγραφή') {
+        const originalHtml = btn.innerHTML; // Κρατάει το εικονίδιο και το κείμενο
+
+        // Αλλάζει το κείμενο και το χρώμα σε πράσινο (Emerald-500)
+        btn.innerHTML = 'Αντιγράφηκε ✓';
+        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500', 'bg-blue-600', 'hover:bg-blue-500');
+        btn.classList.add('bg-emerald-500', 'hover:bg-emerald-500');
+
+        // Μετά από 2 δευτερόλεπτα επαναφέρει το αρχικό μπλε κουμπί
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-500');
+          btn.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+        }, 2000);
+      }
+    });
+
   </script>
 
   
