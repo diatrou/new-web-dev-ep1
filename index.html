@@ -74,10 +74,17 @@
       max-height: 85vh;
       border: none;
       border-radius: 12px;
-      padding: 28px 32px !important; /* Το !important παρακάμπτει το reset του Tailwind */
+      padding: 0px !important; /* Μηδενίζουμε το padding εδώ και το βάζουμε μέσα */
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      font-family: system-ui, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
+	  overflow: hidden; /* Κόβει το εξωτερικό scroll */
     }
+
+	  /* Οταν ανοίγει το dialog, γίνεται flex container */
+	  dialog[open] {
+		  display: flex;
+		  flex-direction: column;
+	  }
 
     /* Σκούρο φόντο πίσω από το modal */
     dialog::backdrop {
@@ -85,17 +92,22 @@
       backdrop-filter: blur(2px);
     }
 
-    .modal-header {
-      position: sticky;
-      top: -28px;
-      margin-top: -28px;
-      padding-top: 20px;
-      padding-bottom: 10px;
-      background: white;
-      display: flex;
-      justify-content: flex-end;
-      z-index: 10;
+    /* Σταθερή μπάρα στην κορυφή */
+	.modal-header {
+		flex-shrink: 0;
+		display: flex;
+        justify-content: flex-end;
+        padding: 16px 24px 10px 24px;
+		background: white;
+		border-bottom: 1px solid #f1f5f9;
     }
+
+
+	  /* Περιοχή κειμένου που κάνει scroll μόνη της */
+	  #modal-content {
+		  overflow-y: auto;
+		  padding: 20px 32px 32px 32px;
+	  }
 
 
     .close-btn {
@@ -1938,7 +1950,7 @@
         </zero-md>
       `;
 
-		
+	  modalContent.scrollTop = 0;
       modal.showModal();
     });
 
