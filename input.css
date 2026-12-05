@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  /* Γραμματοσειρές */
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Προσαρμοσμένα χρώματα VS Code */
+  --color-vscode-bg: #1e1e1e;
+  --color-vscode-sidebar: #252526;
+  --color-vscode-header: #2d2d2d;
+  --color-vscode-border: #3e3e42;
+  --color-vscode-line: #858585;
+  --color-vscode-key: #9cdcfe;
+  --color-vscode-string: #ce9178;
+  --color-vscode-boolean: #569cd6;
+  --color-vscode-number: #b5cea8;
+  --color-vscode-comment: #6a9955;
+}
